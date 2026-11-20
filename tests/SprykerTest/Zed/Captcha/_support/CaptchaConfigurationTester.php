@@ -56,7 +56,7 @@ class CaptchaConfigurationTester extends Actor
         string $value,
         string $localeName = self::LOCALE_NAME_EN,
     ): ConfigurationValueCollectionResponseTransfer {
-        $this->resetResolvedConfigurationValueCache();
+        $this->resetConfigurationValueResolverCaches();
         $this->setDependency(
             ConfigurationDependencyProvider::FACADE_TRANSLATOR,
             $this->haveTranslatorWithModuleTranslationFiles($localeName),
@@ -80,7 +80,7 @@ class CaptchaConfigurationTester extends Actor
 
     public function haveNoStoredGlobalConfigurationValue(string $settingKey): void
     {
-        $this->resetResolvedConfigurationValueCache();
+        $this->resetConfigurationValueResolverCaches();
         $this->getConfigurationFacade()->saveConfigurationValues(
             (new ConfigurationValueCollectionRequestTransfer())->addDeletionKey(
                 (new ConfigurationValueDeletionTransfer())
@@ -92,7 +92,7 @@ class CaptchaConfigurationTester extends Actor
 
     public function getConfigurationValue(string $settingKey): mixed
     {
-        $this->resetResolvedConfigurationValueCache();
+        $this->resetConfigurationValueResolverCaches();
 
         return $this->getConfigurationFacade()->getConfigurationValue(
             (new ConfigurationValueRequestTransfer())->setKey($settingKey),
@@ -130,11 +130,13 @@ class CaptchaConfigurationTester extends Actor
     }
 
     /**
-     * The resolved values are cached per process and a save does not invalidate them, so without the reset a test reads
-     * the value an earlier test of the same run resolved.
+     * The resolved values and the settings map are cached per process. A save does not invalidate the values, and an
+     * earlier test of the same run can leave a fixture settings map behind, so without the reset a test reads what an
+     * earlier test resolved.
      */
-    protected function resetResolvedConfigurationValueCache(): void
+    protected function resetConfigurationValueResolverCaches(): void
     {
+        (new ReflectionProperty(AbstractConfigurationValueResolver::class, 'settingCache'))->setValue(null, null);
         (new ReflectionProperty(AbstractConfigurationValueResolver::class, 'resolvedValueCache'))->setValue(null, []);
     }
 }
