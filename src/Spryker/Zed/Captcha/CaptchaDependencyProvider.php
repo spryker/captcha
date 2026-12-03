@@ -77,6 +77,8 @@ class CaptchaDependencyProvider extends AbstractBundleDependencyProvider
     }
 
     /**
+     * @api
+     *
      * @return list<\Spryker\Shared\CaptchaExtension\Dependency\Plugin\CaptchaRequirementPluginInterface>
      */
     protected function getCaptchaRequirementPlugins(): array

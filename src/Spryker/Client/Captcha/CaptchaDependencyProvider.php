@@ -45,6 +45,9 @@ class CaptchaDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
+    /**
+     * @api
+     */
     protected function getCaptchaProviderPlugin(): ?CaptchaProviderPluginInterface
     {
         return null;
