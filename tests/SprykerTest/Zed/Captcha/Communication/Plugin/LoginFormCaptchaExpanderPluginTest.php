@@ -18,7 +18,9 @@ use Spryker\Zed\Captcha\Communication\CaptchaCommunicationFactory;
 use Spryker\Zed\Captcha\Communication\Form\CaptchaType;
 use Spryker\Zed\Captcha\Communication\Plugin\AgentSecurityMerchantPortalGui\AgentMerchantPortalLoginFormCaptchaExpanderPlugin;
 use Spryker\Zed\Captcha\Communication\Plugin\SecurityGui\UserLoginFormCaptchaExpanderPlugin;
+use Spryker\Zed\Captcha\Communication\Plugin\SecurityGui\UserPasswordResetRequestFormCaptchaExpanderPlugin;
 use Spryker\Zed\Captcha\Communication\Plugin\SecurityMerchantPortalGui\MerchantPortalLoginFormCaptchaExpanderPlugin;
+use Spryker\Zed\Captcha\Communication\Plugin\SecurityMerchantPortalGui\MerchantPortalPasswordResetRequestFormCaptchaExpanderPlugin;
 use Spryker\Zed\Kernel\Communication\AbstractPlugin;
 use SprykerTest\Zed\Captcha\CaptchaCommunicationTester;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -135,6 +137,84 @@ class LoginFormCaptchaExpanderPluginTest extends Unit
         // Act
         $this->createPlugin(new UserLoginFormCaptchaExpanderPlugin(), SharedCaptchaConfig::CAPTCHA_MODE_AFTER_FAILED_ATTEMPTS, true, [$captchaRequirementPluginMock])
             ->expand($formBuilderMock, []);
+    }
+
+    /**
+     * @dataProvider providePasswordResetRequestFormPlugins
+     *
+     * @param array<string, mixed> $expectedCaptchaTypeOptions
+     */
+    public function testPasswordResetRequestFormPluginAddsTheFieldInTheAfterFailedAttemptsModeWhileNoPluginRequiresACaptcha(
+        AbstractPlugin $plugin,
+        array $expectedCaptchaTypeOptions
+    ): void {
+        // Arrange
+        $formBuilderMock = $this->createMock(FormBuilderInterface::class);
+
+        // Assert
+        $formBuilderMock->expects($this->once())
+            ->method('add')
+            ->with(SharedCaptchaConfig::FORM_FIELD_NAME_CAPTCHA, CaptchaType::class, $expectedCaptchaTypeOptions)
+            ->willReturnSelf();
+
+        // Act
+        $this->createPlugin($plugin, SharedCaptchaConfig::CAPTCHA_MODE_AFTER_FAILED_ATTEMPTS, true, [$this->createCaptchaRequirementPlugin(false)])
+            ->expand($formBuilderMock, []);
+    }
+
+    /**
+     * @dataProvider providePasswordResetRequestFormPlugins
+     *
+     * @param array<string, mixed> $expectedCaptchaTypeOptions
+     */
+    public function testPasswordResetRequestFormPluginAddsTheFieldInTheAlwaysModeWhileNoPluginRequiresACaptcha(
+        AbstractPlugin $plugin,
+        array $expectedCaptchaTypeOptions
+    ): void {
+        // Arrange
+        $formBuilderMock = $this->createMock(FormBuilderInterface::class);
+
+        // Assert
+        $formBuilderMock->expects($this->once())
+            ->method('add')
+            ->with(SharedCaptchaConfig::FORM_FIELD_NAME_CAPTCHA, CaptchaType::class, $expectedCaptchaTypeOptions)
+            ->willReturnSelf();
+
+        // Act
+        $this->createPlugin($plugin, SharedCaptchaConfig::CAPTCHA_MODE_ALWAYS, true, [$this->createCaptchaRequirementPlugin(false)])
+            ->expand($formBuilderMock, []);
+    }
+
+    /**
+     * @return array<string, array{\Spryker\Zed\Kernel\Communication\AbstractPlugin, array<string, mixed>}>
+     */
+    public static function providePasswordResetRequestFormPlugins(): array
+    {
+        return [
+            'Back Office' => [
+                new UserPasswordResetRequestFormCaptchaExpanderPlugin(),
+                [CaptchaType::OPTION_CAPTCHA_CONTEXT => SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST],
+            ],
+            'Merchant Portal' => [
+                new MerchantPortalPasswordResetRequestFormCaptchaExpanderPlugin(),
+                [
+                    CaptchaType::OPTION_CAPTCHA_CONTEXT => SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_USER_PASSWORD_RESET_REQUEST,
+                    CaptchaType::OPTION_INCLUDE_SCRIPT_ASSETS => false,
+                ],
+            ],
+        ];
+    }
+
+    public function testPasswordResetRequestFormPluginAddsNothingWhenCaptchaIsDisabled(): void
+    {
+        // Arrange
+        $formBuilderMock = $this->createMock(FormBuilderInterface::class);
+
+        // Assert
+        $formBuilderMock->expects($this->never())->method('add');
+
+        // Act
+        $this->createPlugin(new UserPasswordResetRequestFormCaptchaExpanderPlugin(), SharedCaptchaConfig::CAPTCHA_MODE_ALWAYS, false)->expand($formBuilderMock, []);
     }
 
     /**

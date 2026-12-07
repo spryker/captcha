@@ -74,6 +74,8 @@ class ChallengeResponseBuilderTest extends Unit
             'Back Office user' => [static::BACKOFFICE_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_LOGIN],
             'Merchant Portal user' => [static::MERCHANT_PORTAL_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_USER_LOGIN],
             'Merchant Portal agent' => [static::MERCHANT_PORTAL_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_AGENT_LOGIN],
+            'Back Office user password reset request' => [static::BACKOFFICE_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST],
+            'Merchant Portal user password reset request' => [static::MERCHANT_PORTAL_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_USER_PASSWORD_RESET_REQUEST],
         ];
     }
 
@@ -108,6 +110,9 @@ class ChallengeResponseBuilderTest extends Unit
             'Merchant Portal user on the Back Office endpoint' => [static::BACKOFFICE_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_USER_LOGIN],
             'Merchant Portal agent on the Back Office endpoint' => [static::BACKOFFICE_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_AGENT_LOGIN],
             'Back Office user on the Merchant Portal endpoint' => [static::MERCHANT_PORTAL_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_LOGIN],
+            'Merchant Portal password reset request on the Back Office endpoint' => [static::BACKOFFICE_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_USER_PASSWORD_RESET_REQUEST],
+            'Back Office password reset request on the Merchant Portal endpoint' => [static::MERCHANT_PORTAL_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST],
+            'Storefront password reset request on the Back Office endpoint' => [static::BACKOFFICE_CHALLENGE_PATH, SharedCaptchaConfig::CONTEXT_STOREFRONT_CUSTOMER_PASSWORD_RESET_REQUEST],
         ];
     }
 

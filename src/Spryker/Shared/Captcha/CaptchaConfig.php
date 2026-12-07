@@ -69,6 +69,30 @@ class CaptchaConfig extends AbstractSharedConfig
 
     /**
      * Specification:
+     * - CAPTCHA context of the Storefront customer forgotten password form.
+     *
+     * @api
+     */
+    public const string CONTEXT_STOREFRONT_CUSTOMER_PASSWORD_RESET_REQUEST = 'storefront_customer_password_reset_request';
+
+    /**
+     * Specification:
+     * - CAPTCHA context of the Back Office password reset request form.
+     *
+     * @api
+     */
+    public const string CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST = 'backoffice_user_password_reset_request';
+
+    /**
+     * Specification:
+     * - CAPTCHA context of the Merchant Portal password reset request form.
+     *
+     * @api
+     */
+    public const string CONTEXT_MERCHANT_PORTAL_USER_PASSWORD_RESET_REQUEST = 'merchant_portal_user_password_reset_request';
+
+    /**
+     * Specification:
      * - Query parameter of the challenge endpoints that carries the CAPTCHA context, as in `/captcha/challenge?context=<context>`.
      *
      * @api

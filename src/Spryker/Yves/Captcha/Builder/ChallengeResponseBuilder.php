@@ -35,7 +35,7 @@ class ChallengeResponseBuilder implements ChallengeResponseBuilderInterface
     {
         $context = $request->query->get(SharedCaptchaConfig::CHALLENGE_URL_QUERY_PARAMETER_CONTEXT);
 
-        if (!is_string($context) || !in_array($context, $this->getLoginFormContexts(), true)) {
+        if (!is_string($context) || !in_array($context, $this->getChallengeContexts(), true)) {
             return $this->createErrorResponse(Response::HTTP_NOT_FOUND, SharedCaptchaConfig::CHALLENGE_RESPONSE_ERROR_NOT_FOUND);
         }
 
@@ -59,11 +59,14 @@ class ChallengeResponseBuilder implements ChallengeResponseBuilderInterface
     /**
      * @return list<string>
      */
-    protected function getLoginFormContexts(): array
+    protected function getChallengeContexts(): array
     {
-        return array_map(
-            fn (CaptchaLoginFormTransfer $captchaLoginFormTransfer): string => $captchaLoginFormTransfer->getContextOrFail(),
-            $this->captchaConfig->getLoginForms(),
+        return array_merge(
+            array_map(
+                fn (CaptchaLoginFormTransfer $captchaLoginFormTransfer): string => $captchaLoginFormTransfer->getContextOrFail(),
+                $this->captchaConfig->getLoginForms(),
+            ),
+            $this->captchaConfig->getPasswordResetRequestFormContexts(),
         );
     }
 

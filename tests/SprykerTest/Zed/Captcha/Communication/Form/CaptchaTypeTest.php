@@ -105,6 +105,22 @@ class CaptchaTypeTest extends Unit
         $this->tester->createLoginFormWithCaptchaField([CaptchaType::OPTION_CAPTCHA_CONTEXT => CaptchaConfig::CONTEXT_MERCHANT_PORTAL_AGENT_LOGIN])->createView();
     }
 
+    public function testBuildViewRequestsTheChallengeWithTheChallengeUrlOfThePasswordResetRequestForm(): void
+    {
+        // Arrange
+        $captchaClientMock = $this->createMock(CaptchaClientInterface::class);
+        $this->tester->haveCaptchaTypeDependencies($captchaClientMock);
+
+        // Expect
+        $captchaClientMock->expects($this->once())
+            ->method('createChallenge')
+            ->with($this->callback(fn (CaptchaChallengeRequestTransfer $captchaChallengeRequestTransfer): bool => $captchaChallengeRequestTransfer->getChallengeUrl() === '/captcha/challenge?context=backoffice_user_password_reset_request'))
+            ->willReturn($this->tester->createSuccessfulCaptchaChallengeResponse());
+
+        // Act
+        $this->tester->createLoginFormWithCaptchaField([CaptchaType::OPTION_CAPTCHA_CONTEXT => CaptchaConfig::CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST])->createView();
+    }
+
     public function testBuildViewRequestsAnInlineChallengeForAContextWithoutChallengeUrl(): void
     {
         // Arrange

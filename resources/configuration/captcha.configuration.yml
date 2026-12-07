@@ -2,19 +2,19 @@
 features:
     - key: security
       name: Security
-      description: Protection of the Storefront, Back Office and Merchant Portal login forms.
+      description: Protection of the login forms, password reset forms and API endpoints of the Storefront, Back Office and Merchant Portal.
       enabled: true
       order: 90
       tabs:
           - key: captcha
             name: CAPTCHA
-            description: When the login forms ask for a CAPTCHA.
+            description: When the login and password reset forms ask for a CAPTCHA.
             enabled: true
             order: 10
             groups:
                 - key: login
                   name: Login Forms
-                  description: CAPTCHA of the Storefront customer and agent, Back Office, Merchant Portal and Merchant Portal agent login forms. The CAPTCHA provider is set up under Integrations.
+                  description: CAPTCHA of the Storefront customer and agent, Back Office, Merchant Portal and Merchant Portal agent login forms, and of the Storefront, Back Office and Merchant Portal password reset forms. The CAPTCHA provider is set up under Integrations.
                   enabled: true
                   order: 0
                   scopes:
@@ -22,7 +22,7 @@ features:
                   settings:
                       - key: is_enabled
                         name: Enable CAPTCHA
-                        description: Turns the CAPTCHA of the login forms on or off. Turning it on requires a CAPTCHA provider that is set up under Integrations.
+                        description: Turns the CAPTCHA of the login and password reset forms on or off. Turning it on requires a CAPTCHA provider that is set up under Integrations.
                         type: boolean
                         default_value: 'false'
                         enabled: true
@@ -35,7 +35,7 @@ features:
                             - type: 'Spryker\Zed\Captcha\Communication\Constraint\CaptchaProviderConfiguredConstraint'
                       - key: mode
                         name: CAPTCHA Mode
-                        description: After Failed Attempts asks for a CAPTCHA only after the failed logins reach a Security Check limit on the Login Lock tab. Always asks for it on every login.
+                        description: After Failed Attempts asks for a CAPTCHA on the login forms only after the failed logins reach a Security Check limit on the Login Lock tab. Always asks for it on every login. The password reset forms ask for a CAPTCHA on every request in both modes.
                         link:
                             label: Open the Login Lock tab
                             feature: security

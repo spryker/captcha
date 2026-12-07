@@ -4,15 +4,15 @@ captcha.error.expired,"Die Sicherheitsprüfung ist abgelaufen. Bitte versuchen S
 captcha.error.unavailable,"Die Sicherheitsprüfung ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut."
 captcha.noscript,"Bitte aktivieren Sie JavaScript, um die Sicherheitsprüfung abzuschließen."
 Security,Sicherheit
-"Protection of the Storefront, Back Office and Merchant Portal login forms.","Schutz der Anmeldeformulare von Storefront, Back Office und Merchant Portal."
+"Protection of the login forms, password reset forms and API endpoints of the Storefront, Back Office and Merchant Portal.","Schutz der Anmeldeformulare, der Formulare zum Zurücksetzen des Passworts und der API-Endpunkte von Storefront, Back Office und Merchant Portal."
 CAPTCHA,CAPTCHA
-"When the login forms ask for a CAPTCHA.","Wann die Anmeldeformulare ein CAPTCHA verlangen."
+"When the login and password reset forms ask for a CAPTCHA.","Wann die Anmeldeformulare und die Formulare zum Zurücksetzen des Passworts ein CAPTCHA verlangen."
 "Login Forms",Anmeldeformulare
-"CAPTCHA of the Storefront customer and agent, Back Office, Merchant Portal and Merchant Portal agent login forms. The CAPTCHA provider is set up under Integrations.","CAPTCHA der Anmeldeformulare für Storefront-Kunden und -Agenten, Back Office, Merchant Portal und Merchant-Portal-Agenten. Der CAPTCHA-Anbieter wird unter Integrationen eingerichtet."
+"CAPTCHA of the Storefront customer and agent, Back Office, Merchant Portal and Merchant Portal agent login forms, and of the Storefront, Back Office and Merchant Portal password reset forms. The CAPTCHA provider is set up under Integrations.","CAPTCHA der Anmeldeformulare für Storefront-Kunden und -Agenten, Back Office, Merchant Portal und Merchant-Portal-Agenten sowie der Formulare zum Zurücksetzen des Passworts in Storefront, Back Office und Merchant Portal. Der CAPTCHA-Anbieter wird unter Integrationen eingerichtet."
 "Enable CAPTCHA","CAPTCHA aktivieren"
-"Turns the CAPTCHA of the login forms on or off. Turning it on requires a CAPTCHA provider that is set up under Integrations.","Schaltet das CAPTCHA der Anmeldeformulare ein oder aus. Zum Einschalten muss ein CAPTCHA-Anbieter unter Integrationen eingerichtet sein."
+"Turns the CAPTCHA of the login and password reset forms on or off. Turning it on requires a CAPTCHA provider that is set up under Integrations.","Schaltet das CAPTCHA der Anmelde- und Passwort-Zurücksetzen-Formulare ein oder aus. Zum Einschalten muss ein CAPTCHA-Anbieter unter Integrationen eingerichtet sein."
 "CAPTCHA Mode",CAPTCHA-Modus
-"After Failed Attempts asks for a CAPTCHA only after the failed logins reach a Security Check limit on the Login Lock tab. Always asks for it on every login.","Nach Fehlversuchen verlangt ein CAPTCHA erst, wenn die fehlgeschlagenen Anmeldungen eine Grenze der Sicherheitsprüfung auf dem Tab Anmeldesperre erreichen. Immer verlangt es bei jeder Anmeldung."
+"After Failed Attempts asks for a CAPTCHA on the login forms only after the failed logins reach a Security Check limit on the Login Lock tab. Always asks for it on every login. The password reset forms ask for a CAPTCHA on every request in both modes.","Nach Fehlversuchen verlangt auf den Anmeldeformularen erst dann ein CAPTCHA, wenn die fehlgeschlagenen Anmeldungen eine Grenze der Sicherheitsprüfung auf dem Tab Anmeldesperre erreichen. Immer verlangt es bei jeder Anmeldung. Die Formulare zum Zurücksetzen des Passworts verlangen in beiden Modi bei jeder Anfrage ein CAPTCHA."
 "Open the Login Lock tab","Tab Anmeldesperre öffnen"
 Always,Immer
 "After Failed Attempts","Nach Fehlversuchen"

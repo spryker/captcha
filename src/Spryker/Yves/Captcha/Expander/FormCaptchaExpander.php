@@ -5,20 +5,20 @@
  * Use of this software requires acceptance of the Evaluation License Agreement. See LICENSE file.
  */
 
-namespace Spryker\Zed\Captcha\Communication\Expander;
+namespace Spryker\Yves\Captcha\Expander;
 
 use Generated\Shared\Transfer\CaptchaChallengeRequestTransfer;
 use Generated\Shared\Transfer\CaptchaRequirementRequestTransfer;
 use Spryker\Client\Captcha\CaptchaClientInterface;
 use Spryker\Shared\Captcha\CaptchaConfig as SharedCaptchaConfig;
-use Spryker\Zed\Captcha\Communication\Checker\CaptchaRequirementCheckerInterface;
-use Spryker\Zed\Captcha\Communication\Form\CaptchaType;
+use Spryker\Yves\Captcha\Checker\CaptchaRequirementCheckerInterface;
+use Spryker\Yves\Captcha\Form\CaptchaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Security\Http\SecurityRequestAttributes;
 
-class LoginFormCaptchaExpander implements LoginFormCaptchaExpanderInterface
+class FormCaptchaExpander implements FormCaptchaExpanderInterface
 {
     public function __construct(
         protected CaptchaClientInterface $captchaClient,
@@ -27,10 +27,7 @@ class LoginFormCaptchaExpander implements LoginFormCaptchaExpanderInterface
     ) {
     }
 
-    /**
-     * @param array<string, mixed> $captchaTypeOptions
-     */
-    public function expand(FormBuilderInterface $builder, string $context, array $captchaTypeOptions = []): FormBuilderInterface
+    public function expand(FormBuilderInterface $builder, string $context): FormBuilderInterface
     {
         if (!$this->captchaClient->isCaptchaEnabled((new CaptchaChallengeRequestTransfer())->setContext($context))) {
             return $builder;
@@ -42,11 +39,7 @@ class LoginFormCaptchaExpander implements LoginFormCaptchaExpanderInterface
             return $builder;
         }
 
-        return $builder->add(
-            SharedCaptchaConfig::FORM_FIELD_NAME_CAPTCHA,
-            CaptchaType::class,
-            [CaptchaType::OPTION_CAPTCHA_CONTEXT => $context] + $captchaTypeOptions,
-        );
+        return $builder->add(SharedCaptchaConfig::FORM_FIELD_NAME_CAPTCHA, CaptchaType::class, [CaptchaType::OPTION_CAPTCHA_CONTEXT => $context]);
     }
 
     protected function createCaptchaRequirementRequestTransfer(Request $request, string $context): CaptchaRequirementRequestTransfer

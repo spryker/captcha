@@ -17,6 +17,7 @@ use Spryker\Yves\Captcha\CaptchaDependencyProvider;
 use Spryker\Yves\Captcha\CaptchaFactory;
 use Spryker\Yves\Captcha\Form\CaptchaType;
 use Spryker\Yves\Captcha\Plugin\AgentPage\AgentLoginFormCaptchaExpanderPlugin;
+use Spryker\Yves\Captcha\Plugin\CustomerPage\CustomerForgottenPasswordFormCaptchaExpanderPlugin;
 use Spryker\Yves\Captcha\Plugin\CustomerPage\CustomerLoginFormCaptchaExpanderPlugin;
 use Spryker\Yves\Kernel\AbstractPlugin;
 use SprykerTest\Yves\Captcha\CaptchaYvesTester;
@@ -101,6 +102,54 @@ class LoginFormCaptchaExpanderPluginTest extends Unit
         // Act
         $this->createPlugin(new CustomerLoginFormCaptchaExpanderPlugin(), SharedCaptchaConfig::CAPTCHA_MODE_AFTER_FAILED_ATTEMPTS, true, [$captchaRequirementPluginMock])
             ->expand($formBuilderMock, []);
+    }
+
+    public function testForgottenPasswordFormPluginAddsTheFieldInTheAfterFailedAttemptsModeWhileNoPluginRequiresACaptcha(): void
+    {
+        // Arrange
+        $formBuilderMock = $this->createMock(FormBuilderInterface::class);
+        $captchaRequirementPluginMock = $this->createMock(CaptchaRequirementPluginInterface::class);
+        $captchaRequirementPluginMock->method('isCaptchaRequired')->willReturn(false);
+
+        // Assert
+        $formBuilderMock->expects($this->once())
+            ->method('add')
+            ->with(SharedCaptchaConfig::FORM_FIELD_NAME_CAPTCHA, CaptchaType::class, [CaptchaType::OPTION_CAPTCHA_CONTEXT => SharedCaptchaConfig::CONTEXT_STOREFRONT_CUSTOMER_PASSWORD_RESET_REQUEST])
+            ->willReturnSelf();
+
+        // Act
+        $this->createPlugin(new CustomerForgottenPasswordFormCaptchaExpanderPlugin(), SharedCaptchaConfig::CAPTCHA_MODE_AFTER_FAILED_ATTEMPTS, true, [$captchaRequirementPluginMock])
+            ->expand($formBuilderMock, []);
+    }
+
+    public function testForgottenPasswordFormPluginAddsTheFieldInTheAlwaysModeWhileNoPluginRequiresACaptcha(): void
+    {
+        // Arrange
+        $formBuilderMock = $this->createMock(FormBuilderInterface::class);
+        $captchaRequirementPluginMock = $this->createMock(CaptchaRequirementPluginInterface::class);
+        $captchaRequirementPluginMock->method('isCaptchaRequired')->willReturn(false);
+
+        // Assert
+        $formBuilderMock->expects($this->once())
+            ->method('add')
+            ->with(SharedCaptchaConfig::FORM_FIELD_NAME_CAPTCHA, CaptchaType::class, [CaptchaType::OPTION_CAPTCHA_CONTEXT => SharedCaptchaConfig::CONTEXT_STOREFRONT_CUSTOMER_PASSWORD_RESET_REQUEST])
+            ->willReturnSelf();
+
+        // Act
+        $this->createPlugin(new CustomerForgottenPasswordFormCaptchaExpanderPlugin(), SharedCaptchaConfig::CAPTCHA_MODE_ALWAYS, true, [$captchaRequirementPluginMock])
+            ->expand($formBuilderMock, []);
+    }
+
+    public function testForgottenPasswordFormPluginAddsNothingWhenCaptchaIsDisabled(): void
+    {
+        // Arrange
+        $formBuilderMock = $this->createMock(FormBuilderInterface::class);
+
+        // Assert
+        $formBuilderMock->expects($this->never())->method('add');
+
+        // Act
+        $this->createPlugin(new CustomerForgottenPasswordFormCaptchaExpanderPlugin(), SharedCaptchaConfig::CAPTCHA_MODE_ALWAYS, false)->expand($formBuilderMock, []);
     }
 
     /**

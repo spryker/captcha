@@ -9,7 +9,7 @@ namespace Spryker\Yves\Captcha\Expander;
 
 use Symfony\Component\Form\FormBuilderInterface;
 
-interface LoginFormCaptchaExpanderInterface
+interface FormCaptchaExpanderInterface
 {
     public function expand(FormBuilderInterface $builder, string $context): FormBuilderInterface;
 }

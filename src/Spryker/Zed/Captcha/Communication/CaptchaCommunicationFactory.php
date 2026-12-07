@@ -26,8 +26,8 @@ use Spryker\Zed\Captcha\Communication\Checker\AfterFailedAttemptsCaptchaRequirem
 use Spryker\Zed\Captcha\Communication\Checker\AlwaysCaptchaRequirementChecker;
 use Spryker\Zed\Captcha\Communication\Checker\CaptchaRequirementCheckerInterface;
 use Spryker\Zed\Captcha\Communication\EventSubscriber\LoginCaptchaEventSubscriber;
-use Spryker\Zed\Captcha\Communication\Expander\LoginFormCaptchaExpander;
-use Spryker\Zed\Captcha\Communication\Expander\LoginFormCaptchaExpanderInterface;
+use Spryker\Zed\Captcha\Communication\Expander\FormCaptchaExpander;
+use Spryker\Zed\Captcha\Communication\Expander\FormCaptchaExpanderInterface;
 use Spryker\Zed\Captcha\Communication\Form\Constraint\CaptchaConstraint;
 use Spryker\Zed\Kernel\Communication\AbstractCommunicationFactory;
 use Spryker\Zed\Messenger\Business\MessengerFacadeInterface;
@@ -84,11 +84,20 @@ class CaptchaCommunicationFactory extends AbstractCommunicationFactory
         return $this->getProvidedDependency(CaptchaDependencyProvider::PLUGINS_CAPTCHA_REQUIREMENT);
     }
 
-    public function createLoginFormCaptchaExpander(): LoginFormCaptchaExpanderInterface
+    public function createLoginFormCaptchaExpander(): FormCaptchaExpanderInterface
     {
-        return new LoginFormCaptchaExpander(
+        return new FormCaptchaExpander(
             $this->getCaptchaClient(),
             $this->createCaptchaRequirementChecker(),
+            $this->getRequestStack(),
+        );
+    }
+
+    public function createPasswordResetRequestFormCaptchaExpander(): FormCaptchaExpanderInterface
+    {
+        return new FormCaptchaExpander(
+            $this->getCaptchaClient(),
+            $this->createAlwaysCaptchaRequirementChecker(),
             $this->getRequestStack(),
         );
     }

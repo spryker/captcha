@@ -22,8 +22,8 @@ use Spryker\Yves\Captcha\Checker\AfterFailedAttemptsCaptchaRequirementChecker;
 use Spryker\Yves\Captcha\Checker\AlwaysCaptchaRequirementChecker;
 use Spryker\Yves\Captcha\Checker\CaptchaRequirementCheckerInterface;
 use Spryker\Yves\Captcha\EventSubscriber\LoginCaptchaEventSubscriber;
-use Spryker\Yves\Captcha\Expander\LoginFormCaptchaExpander;
-use Spryker\Yves\Captcha\Expander\LoginFormCaptchaExpanderInterface;
+use Spryker\Yves\Captcha\Expander\FormCaptchaExpander;
+use Spryker\Yves\Captcha\Expander\FormCaptchaExpanderInterface;
 use Spryker\Yves\Captcha\Form\Constraint\CaptchaConstraint;
 use Spryker\Yves\Captcha\Resolver\LoginFormResolver;
 use Spryker\Yves\Captcha\Resolver\LoginFormResolverInterface;
@@ -83,11 +83,20 @@ class CaptchaFactory extends AbstractFactory
         return $this->getProvidedDependency(CaptchaDependencyProvider::PLUGINS_CAPTCHA_REQUIREMENT);
     }
 
-    public function createLoginFormCaptchaExpander(): LoginFormCaptchaExpanderInterface
+    public function createLoginFormCaptchaExpander(): FormCaptchaExpanderInterface
     {
-        return new LoginFormCaptchaExpander(
+        return new FormCaptchaExpander(
             $this->getCaptchaClient(),
             $this->createCaptchaRequirementChecker(),
+            $this->getRequestStack(),
+        );
+    }
+
+    public function createPasswordResetRequestFormCaptchaExpander(): FormCaptchaExpanderInterface
+    {
+        return new FormCaptchaExpander(
+            $this->getCaptchaClient(),
+            $this->createAlwaysCaptchaRequirementChecker(),
             $this->getRequestStack(),
         );
     }

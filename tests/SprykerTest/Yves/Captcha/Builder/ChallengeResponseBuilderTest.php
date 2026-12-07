@@ -57,7 +57,23 @@ class ChallengeResponseBuilderTest extends Unit
         $this->assertStringContainsString('no-store', (string)$response->headers->get('Cache-Control'));
     }
 
-    public function testAnswersNotFoundWithoutCreatingAChallengeForAnotherContext(): void
+    public function testAnswersTheChallengeDataOfThePasswordResetRequestFormContext(): void
+    {
+        // Arrange
+        $captchaClientMock = $this->createCaptchaClientMock((new CaptchaChallengeDataResponseTransfer())->setIsSuccessful(true)->setChallengeData(static::CHALLENGE_DATA));
+
+        // Act
+        $response = $this->buildChallengeResponse($captchaClientMock, SharedCaptchaConfig::CONTEXT_STOREFRONT_CUSTOMER_PASSWORD_RESET_REQUEST);
+
+        // Assert
+        $this->assertSame(Response::HTTP_OK, $response->getStatusCode());
+        $this->assertSame(static::CHALLENGE_DATA, $response->getContent());
+    }
+
+    /**
+     * @dataProvider provideContextsOfAnotherApplication
+     */
+    public function testAnswersNotFoundWithoutCreatingAChallengeForAnotherContext(string $context): void
     {
         // Arrange
         $captchaClientMock = $this->createMock(CaptchaClientInterface::class);
@@ -66,11 +82,22 @@ class ChallengeResponseBuilderTest extends Unit
         $captchaClientMock->expects($this->never())->method('createChallengeData');
 
         // Act
-        $response = $this->buildChallengeResponse($captchaClientMock, SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_LOGIN);
+        $response = $this->buildChallengeResponse($captchaClientMock, $context);
 
         // Assert
         $this->assertSame(Response::HTTP_NOT_FOUND, $response->getStatusCode());
         $this->assertErrorBody('not_found', $response);
+    }
+
+    /**
+     * @return array<string, list<string>>
+     */
+    public static function provideContextsOfAnotherApplication(): array
+    {
+        return [
+            'Back Office user login' => [SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_LOGIN],
+            'Back Office user password reset request' => [SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST],
+        ];
     }
 
     public function testAnswersTooManyRequestsWithTheRetryAfterOfTheRateLimitWhenRateLimited(): void

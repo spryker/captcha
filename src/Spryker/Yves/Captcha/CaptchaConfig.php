@@ -74,6 +74,23 @@ class CaptchaConfig extends AbstractBundleConfig
 
     /**
      * Specification:
+     * - Returns the CAPTCHA contexts of the Storefront password reset request forms.
+     * - These forms ask for a CAPTCHA on every rendering while CAPTCHA is enabled, independent of the CAPTCHA mode.
+     * - The challenge endpoint creates challenges for these contexts in addition to the contexts of `getLoginForms()`.
+     *
+     * @api
+     *
+     * @return list<string>
+     */
+    public function getPasswordResetRequestFormContexts(): array
+    {
+        return [
+            SharedCaptchaConfig::CONTEXT_STOREFRONT_CUSTOMER_PASSWORD_RESET_REQUEST,
+        ];
+    }
+
+    /**
+     * Specification:
      * - Returns the name of the route of `CaptchaRouteProviderPlugin` from which the widget of a provider that implements
      *   `CaptchaChallengeUrlProviderPluginInterface` fetches its challenge.
      *

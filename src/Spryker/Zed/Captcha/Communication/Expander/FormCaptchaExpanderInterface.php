@@ -9,7 +9,7 @@ namespace Spryker\Zed\Captcha\Communication\Expander;
 
 use Symfony\Component\Form\FormBuilderInterface;
 
-interface LoginFormCaptchaExpanderInterface
+interface FormCaptchaExpanderInterface
 {
     /**
      * @param array<string, mixed> $captchaTypeOptions

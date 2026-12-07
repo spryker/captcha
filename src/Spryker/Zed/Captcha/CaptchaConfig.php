@@ -132,6 +132,37 @@ class CaptchaConfig extends AbstractBundleConfig
         ];
     }
 
+    /**
+     * Specification:
+     * - Returns the map of CAPTCHA context to the path of the challenge endpoint of the application that renders the form of the context.
+     * - The widget of a provider that implements `CaptchaChallengeUrlProviderPluginInterface` fetches its challenge from this path.
+     * - A form whose context is not in the map creates its challenge while the page renders.
+     * - A challenge endpoint creates challenges only for the contexts whose path is its own path.
+     * - A project adds a form by overriding this method and adding its own context.
+     *
+     * @api
+     *
+     * @return array<string, string>
+     */
+    public function getCaptchaUrlConfig(): array
+    {
+        $config = [
+            SharedCaptchaConfig::CONTEXT_BACKOFFICE_USER_PASSWORD_RESET_REQUEST => static::BACKOFFICE_CHALLENGE_URL,
+            SharedCaptchaConfig::CONTEXT_MERCHANT_PORTAL_USER_PASSWORD_RESET_REQUEST => static::MERCHANT_PORTAL_CHALLENGE_URL,
+        ];
+        foreach ($this->getLoginForms() as $formTransfer) {
+            $challengeUrl = (string)$formTransfer->getChallengeUrl();
+
+            if ($challengeUrl === '') {
+                continue;
+            }
+
+            $config[$formTransfer->getContext()] = $challengeUrl;
+        }
+
+        return $config;
+    }
+
     protected function createLoginForm(
         string $formName,
         string $context,

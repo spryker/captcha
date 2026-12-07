@@ -20,18 +20,16 @@ class CaptchaChallengeUrlBuilder implements CaptchaChallengeUrlBuilderInterface
 
     public function findChallengeUrl(string $context): ?string
     {
-        foreach ($this->captchaConfig->getLoginForms() as $captchaLoginFormTransfer) {
-            if ($captchaLoginFormTransfer->getContext() !== $context || (string)$captchaLoginFormTransfer->getChallengeUrl() === '') {
-                continue;
-            }
+        $challengePath = $this->captchaConfig->getCaptchaUrlConfig()[$context] ?? '';
 
-            return sprintf(
-                static::CHALLENGE_URL_PATTERN,
-                $captchaLoginFormTransfer->getChallengeUrl(),
-                http_build_query([SharedCaptchaConfig::CHALLENGE_URL_QUERY_PARAMETER_CONTEXT => $context]),
-            );
+        if ($challengePath === '') {
+            return null;
         }
 
-        return null;
+        return sprintf(
+            static::CHALLENGE_URL_PATTERN,
+            $challengePath,
+            http_build_query([SharedCaptchaConfig::CHALLENGE_URL_QUERY_PARAMETER_CONTEXT => $context]),
+        );
     }
 }
